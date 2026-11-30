@@ -672,6 +672,12 @@ export default function App() {
           </div>
         </div>
         <ArcGallery items={designWorkItems} ariaLabel={t("designWork.galleryLabel")} />
+        <div className="shell design-work-cta-wrap">
+          <a href="#testimoni" className="design-work-cta">
+            <span>{t("designWork.ctaTestimonials")}</span>
+            <Arrow down />
+          </a>
+        </div>
       </section>
 
       <section className="section projects-section" id="karya">
@@ -715,6 +721,10 @@ export default function App() {
               <i>{t("process.titleEmphasis")}</i>
             </h2>
             <p>{t("process.desc")}</p>
+            <a href="#layanan" className="process-intro-cta">
+              <span>{t("process.ctaServices")}</span>
+              <Arrow />
+            </a>
           </div>
           <div className="steps-grid">
             {stepsList.map((step) => (

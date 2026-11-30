@@ -30,7 +30,8 @@
   "designWork": {
     "title": "Our design work",
     "desc": "Interior layout and custom furniture concepts crafted before moving into workshop production.",
-    "galleryLabel": "Ruang Madina interior design and custom furniture gallery"
+    "galleryLabel": "Ruang Madina interior design and custom furniture gallery",
+    "ctaTestimonials": "Explore Client Stories & Reviews"
   },
   "projects": {
     "eyebrow": "Selected works",
@@ -61,6 +62,7 @@
     "title": "Clarity from the start,",
     "titleEmphasis": "peace of mind throughout",
     "desc": "Six thoughtful steps to keep budget, dimensions, and project timeline precisely on track",
+    "ctaServices": "View Services & Pricing Estimates",
     "steps": [
       {
         "number": "01",

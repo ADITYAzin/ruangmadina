@@ -30,7 +30,8 @@
   "designWork": {
     "title": "Desain pengerjaan kami",
     "desc": "Gambaran konsep tata ruang dan furnitur kustom sebelum masuk ke tahap produksi di workshop.",
-    "galleryLabel": "Galeri desain interior dan furnitur kustom Ruang Madina"
+    "galleryLabel": "Galeri desain interior dan furnitur kustom Ruang Madina",
+    "ctaTestimonials": "Lihat Pengalaman & Cerita Klien"
   },
   "projects": {
     "eyebrow": "Hasil pengerjaan",
@@ -61,6 +62,7 @@
     "title": "Jelas sejak awal,",
     "titleEmphasis": "tenang sampai akhir",
     "desc": "Enam langkah sederhana untuk menjaga anggaran, ukuran, dan waktu pengerjaan tetap terarah",
+    "ctaServices": "Lihat Layanan & Estimasi Harga",
     "steps": [
       {
         "number": "01",
