@@ -30,14 +30,14 @@
   "designWork": {
     "title": "Our design work",
     "desc": "Interior layout and custom furniture concepts crafted before moving into workshop production.",
-    "galleryLabel": "Ruang Madina interior design and custom furniture gallery",
-    "ctaTestimonials": "Explore Client Stories & Reviews"
+    "galleryLabel": "Ruang Madina interior design and custom furniture gallery"
   },
   "projects": {
     "eyebrow": "Selected works",
     "title": "Works we have",
     "titleEmphasis": "delivered",
     "desc": "Not merely picturesque in photos, every corner is crafted to fulfill real daily needs, from bustling mornings to quiet gatherings",
+    "ctaTestimonials": "Explore Client Stories & Reviews",
     "askProject": "Inquire about {{title}}",
     "items": [
       {
@@ -294,7 +294,7 @@
   },
   "estimator": {
     "tabServices": "Services",
-    "tabCalculator": "Calculator",
+    "tabCalculator": "Price Estimation",
     "bridgeText": "Already have rough dimensions?",
     "bridgeCta": "Open Calculator",
     "title": "Price Estimation",

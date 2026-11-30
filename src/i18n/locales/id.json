@@ -30,14 +30,14 @@
   "designWork": {
     "title": "Desain pengerjaan kami",
     "desc": "Gambaran konsep tata ruang dan furnitur kustom sebelum masuk ke tahap produksi di workshop.",
-    "galleryLabel": "Galeri desain interior dan furnitur kustom Ruang Madina",
-    "ctaTestimonials": "Lihat Pengalaman & Cerita Klien"
+    "galleryLabel": "Galeri desain interior dan furnitur kustom Ruang Madina"
   },
   "projects": {
     "eyebrow": "Hasil pengerjaan",
     "title": "Hasil pengerjaan",
     "titleEmphasis": "yang kami lakukan",
     "desc": "Bukan sekadar indah di foto, setiap sudut dirancang untuk menjawab kebutuhan nyata, dari pagi yang sibuk hingga waktu berkumpul",
+    "ctaTestimonials": "Lihat Pengalaman & Cerita Klien",
     "askProject": "Tanyakan {{title}}",
     "items": [
       {
@@ -294,7 +294,7 @@
   },
   "estimator": {
     "tabServices": "Layanan",
-    "tabCalculator": "Kalkulator",
+    "tabCalculator": "Estimasi Harga",
     "bridgeText": "Sudah punya gambaran ukuran ruang?",
     "bridgeCta": "Hitung di Kalkulator",
     "title": "Estimasi Harga",
