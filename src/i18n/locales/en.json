@@ -358,10 +358,10 @@
     "gallery": {
       "team_model": "Spatial Concept Discussion",
       "blueprint_review": "Technical Blueprint Review",
-      "material_studio": "Material & Finish Curation",
+      "material_studio": "Material & Color Selection",
       "wood_craft": "In-House Wood Craftsmanship",
       "workshop_floor": "Custom Furniture Assembly",
-      "site_measure": "Precision Site Measurement",
+      "site_measure": "Measurement Validation",
       "interior_progress": "On-Site Quality Inspection"
     }
   },
