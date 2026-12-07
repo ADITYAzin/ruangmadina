@@ -1136,8 +1136,8 @@ export default function App() {
                       </div>
                     </div>
                   )}
-
-                  <div className="estimator-group">
+                </div>
+                <div className="estimator-group">
                     <span className="estimator-label">{t("estimator.styleLabel")}</span>
                     <div className="estimator-pills">
                       {estStyles.map((item) => (
@@ -1153,7 +1153,6 @@ export default function App() {
                       ))}
                     </div>
                   </div>
-
                   <div className="estimator-action-row">
                     <a
                       className="primary-button estimator-cta"
@@ -1173,8 +1172,7 @@ export default function App() {
                       <Arrow />
                     </a>
                   </div>
-                </div>
-              </div>
+               </div>
             </div>
           )}
         </div>
