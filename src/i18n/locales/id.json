@@ -13,7 +13,7 @@
   "hero": {
     "titleLine1": "Rancang Hunian Anda",
     "titleLine2": "Biaya Jelas Sejak Awal",
-    "copy": "Kami melayani perancangan dan pembuatan interior untuk hunian, ruang komersial, hingga villa.",
+    "copy": "Kami melayani perancangan dan pembuatan interior untuk hunian, ruang komersial, hingga villa",
     "cta": "Jadwalkan Konsultasi",
     "secondaryCta": "Pelajari Ruang Madina"
   },
@@ -28,8 +28,8 @@
     "customSub": "Sesuai ruang dan kebutuhan Anda"
   },
   "designWork": {
-    "title": "Desain pengerjaan kami",
-    "desc": "Gambaran konsep tata ruang dan furnitur kustom sebelum masuk ke tahap produksi di workshop.",
+    "title": "Koleksi konsep desain kami",
+    "desc": "Kumpulan konsep tata ruang dan furnitur kustom untuk kebutuhan interior",
     "galleryLabel": "Galeri desain interior dan furnitur kustom Ruang Madina"
   },
   "projects": {
@@ -99,7 +99,7 @@
   "principles": {
     "eyebrow": "Prinsip desain",
     "title": "Lima standar tata ruang yang kami terapkan",
-    "desc": "Standar kerja yang kami pegang di setiap proyek agar ruang tetap nyaman digunakan, rapi secara detail, dan jelas dari sisi biaya.",
+    "desc": "Standar kerja yang kami pegang di setiap proyek agar ruang tetap nyaman digunakan, rapi secara detail, dan jelas dari sisi biaya",
     "items": [
       {
         "icon": "path",
@@ -132,14 +132,14 @@
     "eyebrow": "Ruang lingkup & sektor",
     "title": "Jenis ruang yang",
     "titleEmphasis": "kami kerjakan",
-    "desc": "Kami menangani desain dan pengerjaan interior untuk rumah tinggal, ruang usaha, hingga villa.",
+    "desc": "Kami menangani desain dan pengerjaan interior untuk rumah tinggal, ruang usaha, hingga villa",
     "items": [
       {
         "id": "residential",
-        "title": "Rumah Tinggal & Apartemen",
+        "title": "Rumah & Apartemen",
         "desc": "Hunian rapi, hangat, dan fungsional yang disesuaikan dengan ritme hidup keluarga.",
         "image": "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-        "cta": "Konsultasi Residential",
+        "cta": "Konsultasi Residensial",
         "waQuery": "Halo RUANG MADINA, saya ingin berkonsultasi tentang interior hunian (rumah/apartemen)."
       },
       {
@@ -147,7 +147,7 @@
         "title": "Cafe, Restoran & Kantor",
         "desc": "Ruang usaha yang memikat pelanggan sekaligus efisien untuk alur operasional bisnis.",
         "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-        "cta": "Konsultasi Commercial",
+        "cta": "Konsultasi Komersial",
         "waQuery": "Halo RUANG MADINA, saya ingin berkonsultasi tentang interior ruang komersial (cafe/kantor/retail)."
       },
       {
@@ -164,7 +164,7 @@
     "eyebrow": "Cerita klien",
     "title": "Pengalaman nyata dari",
     "titleEmphasis": "klien kami",
-    "desc": "Pengalaman langsung dari klien yang telah mempercayakan perencanaan hingga pengerjaan interior bersama tim kami.",
+    "desc": "Pengalaman langsung dari klien yang telah mempercayakan perencanaan hingga pengerjaan interior bersama tim kami",
     "playLabel": "Putar video testimoni",
     "items": [
       {
@@ -298,7 +298,7 @@
     "bridgeText": "Sudah punya gambaran ukuran ruang?",
     "bridgeCta": "Hitung di Kalkulator",
     "title": "Estimasi Harga",
-    "subtitle": "Ketahui perkiraan biaya interior Anda secara transparan sebelum memulai perencanaan.",
+    "subtitle": "Ketahui perkiraan biaya interior Anda secara transparan sebelum memulai perencanaan",
     "benefits": [
       "Transparan tanpa biaya tersembunyi",
       "Perhitungan jelas sesuai ukuran & kebutuhan",
@@ -306,7 +306,7 @@
     ],
     "spaceLabel": "1. Tipe Ruang",
     "spaces": [
-      { "id": "residential", "label": "Rumah / Apartemen" },
+      { "id": "residential", "label": "Residensial" },
       { "id": "commercial", "label": "Komersial" },
       { "id": "villa", "label": "Villa" }
     ],
@@ -352,7 +352,7 @@
     "badge1": "DIVISI INTERIOR",
     "badge2": "PT MADINA BUILD INTERNATIONAL",
     "headline": "Tentang Ruang Madina",
-    "fullDesc": "Kami adalah mitra jasa arsitek untuk kustom interior dan furnitur — bagian dari PT Madina Build Internasional yang beroperasi sejak 2016 dengan kepercayaan 100+ klien nasional dan internasional.",
+    "fullDesc": "Kami adalah mitra jasa arsitek untuk kustom interior dan furnitur — bagian dari PT Madina Build Internasional yang beroperasi sejak 2016 dengan kepercayaan 100+ klien nasional dan internasional",
     "cta": "Lihat profil Madina Build",
     "galleryLabel": "Aktivitas tim dan pengerjaan Ruang Madina",
     "gallery": {
@@ -369,7 +369,7 @@
     "eyebrow": "Dibalik pengerjaan kami",
     "title": "Dibalik pengerjaan kami",
     "titleEmphasis": "",
-    "desc": "Dari workshop internal di Sidoarjo hingga pemasangan di lokasi, setiap detail dikerjakan tim kami sendiri untuk menjaga kualitas dan ketepatan waktu.",
+    "desc": "Dari workshop internal di Sidoarjo hingga pemasangan di lokasi, setiap detail dikerjakan tim kami sendiri untuk menjaga kualitas dan ketepatan waktu",
     "cards": [
       {
         "tag": "SURVEY & KONSULTASI",
@@ -414,15 +414,15 @@
     "enOption": "English"
   },
   "floatingWa": {
-    "triggerLabel": "Konsultasi Cepat",
+    "triggerLabel": "Konsultasi Disini",
     "ariaOpen": "Buka menu konsultasi WhatsApp",
     "ariaClose": "Tutup menu konsultasi WhatsApp",
     "eyebrow": "KONSULTASI WHATSAPP",
     "title": "Mulai diskusi sesuai kebutuhan",
     "categoryLabel": "1. Tipe Ruang:",
     "categories": [
-      { "id": "residential", "label": "Residential" },
-      { "id": "commercial", "label": "Commercial" },
+      { "id": "residential", "label": "Residensial" },
+      { "id": "commercial", "label": "Komersial" },
       { "id": "villa", "label": "Villa" }
     ],
     "topicLabel": "2. Pilih Topik:",
@@ -453,6 +453,9 @@
       }
     ],
     "directCta": "Atau chat langsung",
-    "directQuery": "Halo RUANG MADINA, saya ingin konsultasi interior ({{category}})."
+    "directQuery": "Halo RUANG MADINA, saya ingin konsultasi interior ({{category}}).",
+    "bubbleHighlight": "Melayani seluruh Indonesia!",
+    "bubbleQuestion": "Mau kami bantu rancang interiormu sekarang?",
+    "bubbleCloseAria": "Tutup pesan chat"
   }
 }

@@ -90,7 +90,11 @@ const designWorkItems: ArcGalleryItem[] = [
   { id: "fk-7", image: "/fk-7.webp", alt: "Desain furnitur kustom Ruang Madina 07" },
 ];
 
-const serviceImages = ["/4.webp", "/1.webp", "/2.webp"];
+const serviceImages = [
+  "/ks.jpg",
+  "/perakitan-furniture.webp",
+  "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+];
 
 const testimonialVideoIds = [
   "EUW6GfB0i0E",
@@ -187,6 +191,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [navScrolled, setNavScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
+  const [showWaBubble, setShowWaBubble] = useState(false);
   const [activeNav, setActiveNav] = useState("sektor");
   const [length, setLength] = useState("");
   const [upperArea, setUpperArea] = useState("");
@@ -235,6 +240,12 @@ export default function App() {
       const heroEl = document.getElementById("hero") || (document.querySelector(".hero") as HTMLElement | null);
       const heroThreshold = heroEl ? Math.max(heroEl.offsetHeight - 150, 300) : 400;
       setPastHero(currentScroll >= heroThreshold);
+
+      const karyaEl = document.getElementById("karya");
+      if (karyaEl) {
+        const karyaTrigger = karyaEl.offsetTop - window.innerHeight * 0.55;
+        setShowWaBubble(currentScroll >= karyaTrigger);
+      }
 
       const probe = currentScroll + 180;
       let current = sectionIds[0];
@@ -1211,6 +1222,7 @@ export default function App() {
       <FloatingWhatsApp
         onOpenCalculator={handleOpenCalculatorFromWa}
         isVisible={pastHero}
+        showBubble={showWaBubble}
       />
     </main>
   );

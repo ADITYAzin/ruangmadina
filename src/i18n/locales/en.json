@@ -3,7 +3,7 @@
     "works": "Works",
     "process": "Process",
     "testimonials": "Testimonials",
-    "sectors": "Typologies",
+    "sectors": "Sectors",
     "services": "Services",
     "about": "About us",
     "consultation": "Schedule Consultation",
@@ -13,23 +13,23 @@
   "hero": {
     "titleLine1": "Design Your Home",
     "titleLine2": "Transparent Costs from Day One",
-    "copy": "We design and build custom interiors for private homes, commercial spaces, and villas.",
+    "copy": "We design and build custom interiors for private homes, commercial spaces, and villas",
     "cta": "Schedule Consultation",
-    "secondaryCta": "About Ruang Madina"
+    "secondaryCta": "Learn About Ruang Madina"
   },
   "trust": {
     "partOf": "Part of",
     "company": "PT Madina Build International",
     "locationTitle": "Based in Sidoarjo",
-    "locationSub": "Serving Surabaya & surroundings",
+    "locationSub": "Serving all across Indonesia",
     "processTitle": "Design through installation",
     "processSub": "One team, a structured process",
     "customTitle": "Custom crafted",
     "customSub": "Tailored to your space and lifestyle"
   },
   "designWork": {
-    "title": "Our design work",
-    "desc": "Interior layout and custom furniture concepts crafted before moving into workshop production.",
+    "title": "Our design concept collection",
+    "desc": "A collection of spatial layout and custom furniture concepts for interior needs",
     "galleryLabel": "Ruang Madina interior design and custom furniture gallery"
   },
   "projects": {
@@ -47,7 +47,7 @@
       },
       {
         "title": "Family living room",
-        "category": "Living area",
+        "category": "Living room",
         "place": ""
       },
       {
@@ -77,7 +77,7 @@
       {
         "number": "03",
         "title": "Measured twice",
-        "text": "Initial estimate based on your provided dimensions, followed by thorough on-site measurements before fabrication."
+        "text": "Initial quote from client-submitted dimensions and photos, followed by direct on-site measurement before production."
       },
       {
         "number": "04",
@@ -99,7 +99,7 @@
   "principles": {
     "eyebrow": "Design principles",
     "title": "Five space standards we apply in every project",
-    "desc": "The working standards we uphold in every project so each space stays comfortable to use, clean in detail, and clear in cost.",
+    "desc": "The working standards we uphold in every project so each space stays comfortable to use, clean in detail, and clear in cost",
     "items": [
       {
         "icon": "path",
@@ -132,7 +132,7 @@
     "eyebrow": "Project typologies",
     "title": "Types of spaces",
     "titleEmphasis": "we design and build",
-    "desc": "We handle interior design and custom fabrication for private homes, commercial spaces, and villas.",
+    "desc": "We handle interior design and custom fabrication for private homes, commercial spaces, and villas",
     "items": [
       {
         "id": "residential",
@@ -164,7 +164,7 @@
     "eyebrow": "Client stories",
     "title": "Real experiences from",
     "titleEmphasis": "our clients",
-    "desc": "Direct stories from clients who trusted our team with planning through building their interior spaces.",
+    "desc": "Direct stories from clients who trusted our team with planning through building their interior spaces",
     "playLabel": "Play testimonial video",
     "items": [
       {
@@ -298,7 +298,7 @@
     "bridgeText": "Already have rough dimensions?",
     "bridgeCta": "Open Calculator",
     "title": "Price Estimation",
-    "subtitle": "Get a transparent initial estimate for your interior before planning begins.",
+    "subtitle": "Get a transparent initial estimate for your interior before planning begins",
     "benefits": [
       "Transparent pricing without hidden fees",
       "Clear calculation based on scope & dimensions",
@@ -306,21 +306,48 @@
     ],
     "spaceLabel": "1. Space Type",
     "spaces": [
-      { "id": "residential", "label": "House / Apartment" },
-      { "id": "commercial", "label": "Commercial" },
-      { "id": "villa", "label": "Villa" }
+      {
+        "id": "residential",
+        "label": "Residential"
+      },
+      {
+        "id": "commercial",
+        "label": "Commercial"
+      },
+      {
+        "id": "villa",
+        "label": "Villa"
+      }
     ],
     "needLabel": "2. Scope",
     "needs": [
-      { "id": "kitchen", "label": "Kitchen Set" },
-      { "id": "furniture", "label": "Custom Furniture" },
-      { "id": "design", "label": "Interior Design Package" }
+      {
+        "id": "kitchen",
+        "label": "Kitchen Set"
+      },
+      {
+        "id": "furniture",
+        "label": "Custom Furniture"
+      },
+      {
+        "id": "design",
+        "label": "Interior Design Package"
+      }
     ],
     "scaleLabel": "3. Estimated Size",
     "kitchenConfig": [
-      { "id": "lower", "label": "Lower Only" },
-      { "id": "upper", "label": "Upper Only" },
-      { "id": "both", "label": "Upper & Lower" }
+      {
+        "id": "lower",
+        "label": "Lower Only"
+      },
+      {
+        "id": "upper",
+        "label": "Upper Only"
+      },
+      {
+        "id": "both",
+        "label": "Upper & Lower"
+      }
     ],
     "kitchenLowerLabel": "Lower cabinet (Linear meter)",
     "kitchenUpperLabel": "Upper cabinet (Square meter)",
@@ -332,18 +359,32 @@
     "notFilled": "not specified",
     "furnitureUnit": "m² front area",
     "furnitureAriaLabel": "Estimated square meters front area",
-    "unitOptions": ["1 Unit", "2 Units", "3 Units"],
+    "unitOptions": [
+      "1 Unit",
+      "2 Units",
+      "3 Units"
+    ],
     "unitCustomPlaceholder": "Other qty (e.g. 5)",
     "designScopes": [
-      { "id": "room", "label": "Room" },
-      { "id": "building", "label": "Building" }
+      {
+        "id": "room",
+        "label": "Room"
+      },
+      {
+        "id": "building",
+        "label": "Building"
+      }
     ],
     "designRoomUnit": "Room(s)",
     "designBuildingUnit": "Building(s)",
     "designRoomPlaceholder": "Rooms (e.g. 2)",
     "designBuildingPlaceholder": "Buildings (e.g. 1)",
     "designQtyPlaceholder": "Qty",
-    "roomOptions": ["1 Room", "2–3 Rooms", "Full Property"],
+    "roomOptions": [
+      "1 Room",
+      "2–3 Rooms",
+      "Full Property"
+    ],
     "requestSurveyOption": "Request direct on-site measurement",
     "cta": "Submit and Inquire",
     "waMessage": "Hello RUANG MADINA, I would like a price estimate consultation:\n• Type: {{space}}\n• Scope: {{need}}\n• Size: {{scale}}"
@@ -352,8 +393,8 @@
     "badge1": "INTERIOR DIVISION",
     "badge2": "PT MADINA BUILD INTERNATIONAL",
     "headline": "About Ruang Madina",
-    "fullDesc": "We are an architectural partner for custom interiors and furniture — part of PT Madina Build International, operating since 2016 with the trust of 100+ clients nationally and internationally.",
-    "cta": "Visit Madina Build",
+    "fullDesc": "We are an architectural partner for custom interiors and furniture — part of PT Madina Build International, operating since 2016 with the trust of 100+ clients nationally and internationally",
+    "cta": "View Madina Build profile",
     "galleryLabel": "Ruang Madina team and craftsmanship in action",
     "gallery": {
       "team_model": "Spatial Concept Discussion",
@@ -369,7 +410,7 @@
     "eyebrow": "Behind our craft",
     "title": "Behind Our Craft",
     "titleEmphasis": "",
-    "desc": "From our in-house workshop in Sidoarjo to on-site installation, every detail is handled by our own team to maintain quality and schedule.",
+    "desc": "From our in-house workshop in Sidoarjo to on-site installation, every detail is handled by our own team to maintain quality and schedule",
     "cards": [
       {
         "tag": "SURVEY & CONSULTATION",
@@ -414,29 +455,38 @@
     "enOption": "English"
   },
   "floatingWa": {
-    "triggerLabel": "Quick Consultation",
+    "triggerLabel": "Consult Here",
     "ariaOpen": "Open WhatsApp consultation menu",
     "ariaClose": "Close WhatsApp consultation menu",
-    "eyebrow": "WHATSAPP CONCIERGE",
-    "title": "Start a focused discussion",
+    "eyebrow": "WHATSAPP CONSULTATION",
+    "title": "Start a discussion tailored to your needs",
     "categoryLabel": "1. Space Type:",
     "categories": [
-      { "id": "residential", "label": "Residential" },
-      { "id": "commercial", "label": "Commercial" },
-      { "id": "villa", "label": "Villa" }
+      {
+        "id": "residential",
+        "label": "Residential"
+      },
+      {
+        "id": "commercial",
+        "label": "Commercial"
+      },
+      {
+        "id": "villa",
+        "label": "Villa"
+      }
     ],
     "topicLabel": "2. Choose Topic:",
     "topics": [
       {
         "id": "estimate",
-        "title": "Cost Estimate",
-        "desc": "Open the space needs calculator",
+        "title": "Ask for Cost Estimate",
+        "desc": "Simulate dimensions in the calculator",
         "waTemplate": "Hello RUANG MADINA, I would like an initial cost estimate for a {{category}} project."
       },
       {
         "id": "photo",
-        "title": "Send Photos & Size",
-        "desc": "Get an initial quote via WhatsApp",
+        "title": "Send Photos & Dimensions",
+        "desc": "Get a price estimate",
         "waTemplate": "Hello RUANG MADINA, I have photos & rough dimensions ({{category}}), requesting an initial quote."
       },
       {
@@ -453,6 +503,9 @@
       }
     ],
     "directCta": "Or start a direct chat",
-    "directQuery": "Hello RUANG MADINA, I would like to consult on an interior project ({{category}})."
+    "directQuery": "Hello RUANG MADINA, I would like to consult on an interior project ({{category}}).",
+    "bubbleHighlight": "Serving all across Indonesia!",
+    "bubbleQuestion": "Want us to help design your interior now?",
+    "bubbleCloseAria": "Close chat message"
   }
 }
