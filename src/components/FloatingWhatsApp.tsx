@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  detectUserTimezone,
+  getCachedIpTimeZone,
+  getGreetingPeriod,
+  type GreetingPeriod,
+} from "../utils/geolocation";
 import { buildWhatsAppUrl, trackWhatsAppLead } from "../utils/metaPixel";
 
 interface WaCategory {
@@ -30,6 +36,9 @@ export default function FloatingWhatsApp({
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [bubbleDismissed, setBubbleDismissed] = useState(false);
+  const [greetingPeriod, setGreetingPeriod] = useState<GreetingPeriod>(() =>
+    getGreetingPeriod(getCachedIpTimeZone()),
+  );
   const [selectedCatId, setSelectedCatId] = useState<string>("residential");
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -75,6 +84,26 @@ export default function FloatingWhatsApp({
       setBubbleDismissed(false);
     }
   }, [isOpen, showBubble]);
+
+  useEffect(() => {
+    let active = true;
+    let resolvedTz = getCachedIpTimeZone();
+
+    detectUserTimezone().then((tz) => {
+      if (!active) return;
+      resolvedTz = tz;
+      setGreetingPeriod(getGreetingPeriod(tz));
+    });
+
+    const intervalId = window.setInterval(() => {
+      setGreetingPeriod(getGreetingPeriod(resolvedTz));
+    }, 60_000);
+
+    return () => {
+      active = false;
+      window.clearInterval(intervalId);
+    };
+  }, []);
 
   const buildWaUrl = (template: string) => {
     const message = template.replace("{{category}}", activeCategory.label);
@@ -239,7 +268,9 @@ export default function FloatingWhatsApp({
               {t("floatingWa.bubbleHighlight")}
             </strong>
             <span className="fwa-bubble-question">
-              {t("floatingWa.bubbleQuestion")}
+              {t("floatingWa.bubbleQuestion", {
+                greeting: t(`floatingWa.greetings.${greetingPeriod}`),
+              })}
             </span>
           </button>
           <button

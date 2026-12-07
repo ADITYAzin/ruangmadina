@@ -454,8 +454,14 @@
     ],
     "directCta": "Atau chat langsung",
     "directQuery": "Halo RUANG MADINA, saya ingin konsultasi interior ({{category}}).",
+    "greetings": {
+      "morning": "Selamat pagi",
+      "midday": "Selamat siang",
+      "afternoon": "Selamat sore",
+      "evening": "Selamat malam"
+    },
     "bubbleHighlight": "Melayani seluruh Indonesia!",
-    "bubbleQuestion": "Mau kami bantu rancang interiormu sekarang?",
+    "bubbleQuestion": "{{greeting}}, mau kami bantu rancang interiormu?",
     "bubbleCloseAria": "Tutup pesan chat"
   }
 }

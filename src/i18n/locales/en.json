@@ -504,8 +504,14 @@
     ],
     "directCta": "Or start a direct chat",
     "directQuery": "Hello RUANG MADINA, I would like to consult on an interior project ({{category}}).",
+    "greetings": {
+      "morning": "Good morning",
+      "midday": "Good afternoon",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
     "bubbleHighlight": "Serving all across Indonesia!",
-    "bubbleQuestion": "Want us to help design your interior now?",
+    "bubbleQuestion": "{{greeting}}, want us to help design your interior?",
     "bubbleCloseAria": "Close chat message"
   }
 }

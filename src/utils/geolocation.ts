@@ -75,3 +75,115 @@ export async function detectUserGeolocation(): Promise<GeolocationResult> {
     countryName: isId ? "Indonesia" : "Global",
   };
 }
+
+export type GreetingPeriod = "morning" | "midday" | "afternoon" | "evening";
+
+const TZ_STORAGE_KEY = "rm_ip_timezone";
+
+function isValidTimeZone(tz: string): boolean {
+  if (!tz) return false;
+  try {
+    Intl.DateTimeFormat(undefined, { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function getCachedIpTimeZone(): string | undefined {
+  try {
+    const cached = sessionStorage.getItem(TZ_STORAGE_KEY);
+    if (cached && isValidTimeZone(cached)) {
+      return cached;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return undefined;
+}
+
+export async function detectUserTimezone(): Promise<string> {
+  const cached = getCachedIpTimeZone();
+  if (cached) return cached;
+
+  // Strategy 1: ipwho.is (CORS-friendly, returns IANA timezone.id)
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3500);
+    const res = await fetch("https://ipwho.is/", {
+      signal: controller.signal,
+      headers: { Accept: "application/json" },
+    });
+    clearTimeout(timeoutId);
+    if (res.ok) {
+      const data = await res.json();
+      const tz = typeof data?.timezone?.id === "string" ? data.timezone.id : "";
+      if (isValidTimeZone(tz)) {
+        try {
+          sessionStorage.setItem(TZ_STORAGE_KEY, tz);
+        } catch {
+          // Ignore storage write errors
+        }
+        return tz;
+      }
+    }
+  } catch {
+    // Continue to fallback
+  }
+
+  // Strategy 2: ipapi.co (returns IANA timezone string)
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3500);
+    const res = await fetch("https://ipapi.co/json/", {
+      signal: controller.signal,
+      headers: { Accept: "application/json" },
+    });
+    clearTimeout(timeoutId);
+    if (res.ok) {
+      const data = await res.json();
+      const tz = typeof data?.timezone === "string" ? data.timezone : "";
+      if (isValidTimeZone(tz)) {
+        try {
+          sessionStorage.setItem(TZ_STORAGE_KEY, tz);
+        } catch {
+          // Ignore storage write errors
+        }
+        return tz;
+      }
+    }
+  } catch {
+    // Fallback to browser device timezone below
+  }
+
+  return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Jakarta";
+}
+
+export function getGreetingPeriod(timeZone?: string, now: Date = new Date()): GreetingPeriod {
+  let hour = now.getHours();
+
+  if (timeZone && isValidTimeZone(timeZone)) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        hour: "numeric",
+        hour12: false,
+        timeZone,
+      }).formatToParts(now);
+      const hourPart = parts.find((p) => p.type === "hour")?.value;
+      if (hourPart !== undefined) {
+        const parsed = parseInt(hourPart, 10);
+        if (!Number.isNaN(parsed)) {
+          hour = parsed % 24;
+        }
+      }
+    } catch {
+      // Keep local device hour fallback
+    }
+  }
+
+  if (hour >= 4 && hour < 11) return "morning";
+  if (hour >= 11 && hour < 15) return "midday";
+  if (hour >= 15 && hour < 18) return "afternoon";
+  return "evening";
+}
+
