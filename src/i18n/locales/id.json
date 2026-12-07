@@ -334,19 +334,25 @@
     "furnitureAriaLabel": "Perkiraan meter persegi bidang muka",
     "unitOptions": ["1 Unit", "2 Unit", "3 Unit"],
     "unitCustomPlaceholder": "Jumlah lain (cth: 5)",
+    "unitWord": "Unit",
     "designScopes": [
       { "id": "room", "label": "Ruang" },
-      { "id": "building", "label": "Bangunan" }
+      { "id": "building", "label": "Lantai" }
     ],
     "designRoomUnit": "Ruang",
-    "designBuildingUnit": "Bangunan",
+    "designBuildingUnit": "Lantai",
     "designRoomPlaceholder": "Jumlah Ruang (cth: 2)",
-    "designBuildingPlaceholder": "Jumlah Bangunan (cth: 1)",
+    "designBuildingPlaceholder": "Jumlah Lantai (cth: 1)",
     "designQtyPlaceholder": "Jumlah",
     "roomOptions": ["1 Ruang", "2–3 Ruang", "Satu Bangunan"],
     "requestSurveyOption": "Ajukan pengukuran langsung",
+    "styleLabel": "4. Pilihan Gaya",
+    "styles": [
+      { "id": "modern", "label": "Modern & Kontemporer" },
+      { "id": "classic", "label": "Klasik & Tradisional" }
+    ],
     "cta": "Kirim dan Ajukan",
-    "waMessage": "Halo RUANG MADINA, saya ingin konsultasi estimasi harga:\n• Tipe: {{space}}\n• Kebutuhan: {{need}}\n• Ukuran: {{scale}}"
+    "waMessage": "Halo RUANG MADINA, saya ingin konsultasi estimasi harga:\n• Tipe: {{space}}\n• Kebutuhan: {{need}}\n• Ukuran: {{scale}}\n• Gaya: {{style}}"
   },
   "about": {
     "badge1": "DIVISI INTERIOR",
@@ -444,12 +450,6 @@
         "title": "Konsultasi Desain 3D",
         "desc": "Konsep tata ruang & RAB",
         "waTemplate": "Halo RUANG MADINA, saya ingin konsultasi Paket Desain 3D ({{category}})."
-      },
-      {
-        "id": "survey",
-        "title": "Jadwalkan Survei",
-        "desc": "Ukur langsung ke lokasi",
-        "waTemplate": "Halo RUANG MADINA, saya ingin jadwalkan survei lokasi untuk proyek {{category}}."
       }
     ],
     "directCta": "Atau chat langsung",

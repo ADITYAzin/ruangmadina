@@ -365,6 +365,7 @@
       "3 Units"
     ],
     "unitCustomPlaceholder": "Other qty (e.g. 5)",
+    "unitWord": "Unit(s)",
     "designScopes": [
       {
         "id": "room",
@@ -372,13 +373,13 @@
       },
       {
         "id": "building",
-        "label": "Building"
+        "label": "Floor"
       }
     ],
     "designRoomUnit": "Room(s)",
-    "designBuildingUnit": "Building(s)",
+    "designBuildingUnit": "Floor(s)",
     "designRoomPlaceholder": "Rooms (e.g. 2)",
-    "designBuildingPlaceholder": "Buildings (e.g. 1)",
+    "designBuildingPlaceholder": "Floors (e.g. 1)",
     "designQtyPlaceholder": "Qty",
     "roomOptions": [
       "1 Room",
@@ -386,8 +387,13 @@
       "Full Property"
     ],
     "requestSurveyOption": "Request direct on-site measurement",
+    "styleLabel": "4. Style Preference",
+    "styles": [
+      { "id": "modern", "label": "Modern & Contemporary" },
+      { "id": "classic", "label": "Classic & Traditional" }
+    ],
     "cta": "Submit and Inquire",
-    "waMessage": "Hello RUANG MADINA, I would like a price estimate consultation:\n• Type: {{space}}\n• Scope: {{need}}\n• Size: {{scale}}"
+    "waMessage": "Hello RUANG MADINA, I would like a price estimate consultation:\n• Type: {{space}}\n• Scope: {{need}}\n• Size: {{scale}}\n• Style: {{style}}"
   },
   "about": {
     "badge1": "INTERIOR DIVISION",
@@ -494,12 +500,6 @@
         "title": "3D Design Consultation",
         "desc": "Layout concepts & budgeting",
         "waTemplate": "Hello RUANG MADINA, I would like to consult about the 3D Design Package ({{category}})."
-      },
-      {
-        "id": "survey",
-        "title": "Schedule Site Survey",
-        "desc": "Arrange on-site measurement",
-        "waTemplate": "Hello RUANG MADINA, I would like to schedule a site survey for my {{category}} project."
       }
     ],
     "directCta": "Or start a direct chat",

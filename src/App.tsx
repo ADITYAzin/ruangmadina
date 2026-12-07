@@ -204,6 +204,7 @@ export default function App() {
   const [estNeed, setEstNeed] = useState<string>("kitchen");
   const [estKitchenConfig, setEstKitchenConfig] = useState<string>("both");
   const [estScaleIdx, setEstScaleIdx] = useState<number>(0);
+  const [estStyle, setEstStyle] = useState<string>("modern");
   const [requestSurveyDirect, setRequestSurveyDirect] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [totalTestimonialStops, setTotalTestimonialStops] = useState(
@@ -345,6 +346,9 @@ export default function App() {
   const rawNeeds = t("estimator.needs", { returnObjects: true });
   const estNeeds: OptionItem[] = Array.isArray(rawNeeds) ? (rawNeeds as OptionItem[]) : [];
 
+  const rawStyles = t("estimator.styles", { returnObjects: true });
+  const estStyles: OptionItem[] = Array.isArray(rawStyles) ? (rawStyles as OptionItem[]) : [];
+
   const rawKitchenConfigs = t("estimator.kitchenConfig", { returnObjects: true });
   const estKitchenConfigs: OptionItem[] = Array.isArray(rawKitchenConfigs)
     ? (rawKitchenConfigs as OptionItem[])
@@ -373,6 +377,8 @@ export default function App() {
     estNeeds.find((item) => item.id === estNeed)?.label || estNeeds[0]?.label || "Kitchen Set";
   const selectedKitchenConfigLabel =
     estKitchenConfigs.find((item) => item.id === estKitchenConfig)?.label || "";
+  const selectedStyleLabel =
+    estStyles.find((item) => item.id === estStyle)?.label || estStyles[0]?.label || "";
 
   let selectedScaleLabel = "";
   const lowerVal = length.trim();
@@ -401,7 +407,7 @@ export default function App() {
     }
   } else if (estNeed === "furniture") {
     selectedScaleLabel = customUnitCount.trim()
-      ? `${customUnitCount.trim()} Unit`
+      ? `${customUnitCount.trim()} ${t("estimator.unitWord")}`
       : unitOptions[estScaleIdx] || unitOptions[0] || "";
   } else {
     const parts: string[] = [];
@@ -428,6 +434,7 @@ export default function App() {
     space: selectedSpaceLabel,
     need: selectedNeedLabel,
     scale: selectedScaleLabel,
+    style: selectedStyleLabel,
   });
   const estimatorWhatsappUrl = buildWhatsAppUrl(waBaseUrl, estimatorWaQuery);
 
@@ -1130,6 +1137,23 @@ export default function App() {
                     </div>
                   )}
 
+                  <div className="estimator-group">
+                    <span className="estimator-label">{t("estimator.styleLabel")}</span>
+                    <div className="estimator-pills">
+                      {estStyles.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          aria-pressed={estStyle === item.id}
+                          className={`estimator-pill ${estStyle === item.id ? "active" : ""}`}
+                          onClick={() => setEstStyle(item.id)}
+                        >
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
                   <div className="estimator-action-row">
                     <a
                       className="primary-button estimator-cta"
@@ -1141,7 +1165,7 @@ export default function App() {
                           source: "estimator_calculator",
                           category: estSpace,
                           intentTier: "high",
-                          detail: `${estNeed} | ${selectedScaleLabel}`,
+                          detail: `${estNeed} | ${selectedScaleLabel} | ${estStyle}`,
                         })
                       }
                     >
