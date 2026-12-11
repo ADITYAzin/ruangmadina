@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import AboutArcGallery from "./components/AboutArcGallery";
 import ArcGallery, { type ArcGalleryItem } from "./components/ArcGallery";
@@ -140,47 +140,6 @@ function Arrow({ down = false }: { down?: boolean }) {
   );
 }
 
-function PrincipleIcon({ type }: { type: string }) {
-  const paths: Record<string, React.ReactNode> = {
-    path: (
-      <>
-        <path d="M8 29c7-1 9-6 9-13 0-5 5-8 11-7" />
-        <path d="M18 31c7-5 11-10 12-18" />
-      </>
-    ),
-    layers: (
-      <>
-        <path d="m5 13 15-8 15 8-15 8-15-8Z" />
-        <path d="m7 20 13 7 13-7M7 27l13 7 13-7" />
-      </>
-    ),
-    screen: (
-      <>
-        <path d="M8 35V5h21v30M13 11h11M13 17h11M13 23h11" />
-        <path d="M29 10h5v25" />
-      </>
-    ),
-    drop: (
-      <>
-        {/* Shield with certified check / material grain - symbol of verified high quality & durable material */}
-        <path d="M20 4s11 3 11 13c0 9-7 16-11 19C16 33 9 26 9 17c0-10 11-13 11-13Z" />
-        <path d="m15 19 3.5 3.5 7-7" strokeLinecap="round" strokeLinejoin="round" />
-      </>
-    ),
-    sun: (
-      <>
-        <circle cx="20" cy="20" r="7" />
-        <path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l4 4M28 28l4 4M32 8l-4 4M12 28l-4 4" />
-      </>
-    ),
-  };
-  return (
-    <svg className="principle-icon" viewBox="0 0 40 40" aria-hidden="true">
-      {paths[type] || paths.path}
-    </svg>
-  );
-}
-
 interface OptionItem {
   id: string;
   label: string;
@@ -190,6 +149,7 @@ export default function App() {
   const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [navScrolled, setNavScrolled] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [showWaBubble, setShowWaBubble] = useState(false);
   const [activeNav, setActiveNav] = useState("sektor");
@@ -206,6 +166,10 @@ export default function App() {
   const [estScaleIdx, setEstScaleIdx] = useState<number>(0);
   const [estStyle, setEstStyle] = useState<string>("modern");
   const [requestSurveyDirect, setRequestSurveyDirect] = useState(false);
+  const [activePrinciple, setActivePrinciple] = useState(0);
+  const [principleDragX, setPrincipleDragX] = useState(0);
+  const [isDraggingPrinciple, setIsDraggingPrinciple] = useState(false);
+  const principleSwipeStartRef = useRef<number | null>(null);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [totalTestimonialStops, setTotalTestimonialStops] = useState(
     Math.max(1, testimonialVideoIds.length - 1),
@@ -233,10 +197,20 @@ export default function App() {
     const sectionIds = ["tentang", "sektor", "desain-pengerjaan", "karya", "cara-kerja", "testimoni", "layanan"];
     let rafId = 0;
 
+    let lastScrollY = window.scrollY;
+
     const onScroll = () => {
       const currentScroll = window.scrollY;
+      const prevScroll = lastScrollY;
       targetScrollYRef.current = currentScroll;
       setNavScrolled(currentScroll > 24);
+
+      if (currentScroll > 80 && currentScroll > prevScroll + 6) {
+        setNavHidden(true);
+      } else if (currentScroll < prevScroll - 6 || currentScroll <= 40) {
+        setNavHidden(false);
+      }
+      lastScrollY = currentScroll;
 
       const heroEl = document.getElementById("hero") || (document.querySelector(".hero") as HTMLElement | null);
       const heroThreshold = heroEl ? Math.max(heroEl.offsetHeight - 150, 300) : 400;
@@ -461,6 +435,34 @@ export default function App() {
   const principlesList: PrincipleItem[] = Array.isArray(rawPrinciples)
     ? (rawPrinciples as PrincipleItem[])
     : [];
+  const principleMedia = [
+    "https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1779785689520-bf24ef13aa71?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "/pray-room.webp",
+    "https://images.unsplash.com/photo-1611491064644-a9ff17219a53?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "https://images.unsplash.com/photo-1761971975962-9cc397e2ba2a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  ];
+  const safeActivePrinciple =
+    principlesList.length > 0 ? Math.min(activePrinciple, principlesList.length - 1) : 0;
+  const selectPrinciple = (nextIndex: number) => {
+    const count = principlesList.length;
+    if (count === 0) return;
+    const normalized = Math.max(0, Math.min(count - 1, nextIndex));
+    setActivePrinciple(normalized);
+  };
+
+  useEffect(() => {
+    if (principlesList.length < 2) return;
+
+    const timer = window.setInterval(() => {
+      if (principleSwipeStartRef.current !== null) return;
+      setActivePrinciple((current) =>
+        (current + 1) % principlesList.length,
+      );
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [activePrinciple, principlesList.length]);
 
   const rawSectors = t("sectors.items", { returnObjects: true });
   const sectorsList: SectorItem[] = Array.isArray(rawSectors)
@@ -480,7 +482,9 @@ export default function App() {
       {/* First-visit IP Geolocation Language Popup Modal */}
       <LanguageModal />
 
-      <header className={`nav-wrap ${navScrolled || menuOpen ? "is-scrolled" : ""}`}>
+      <header
+        className={`nav-wrap ${navScrolled || menuOpen ? "is-scrolled" : ""} ${navHidden && !menuOpen ? "is-hidden" : ""}`}
+      >
         <nav className="nav shell" aria-label="Navigasi utama">
           <ArchLogo light={!navScrolled && !menuOpen} />
           <div id="primary-nav" className={`nav-links ${menuOpen ? "is-open" : ""}`}>
@@ -649,8 +653,7 @@ export default function App() {
             <h2>
               {t("sectors.title")}
               <br />
-              <i>{t("sectors.titleEmphasis")}</i>
-            </h2>
+                       </h2>
             <p>{t("sectors.desc")}</p>
           </div>
           <div className="sectors-grid">
@@ -759,21 +762,126 @@ export default function App() {
 
       <section className="section principles-section">
         <div className="shell">
-          <div className="principles-top">
-            <h2>{t("principles.title")}</h2>
+          <div className="section-heading split-heading principles-heading">
+            <div>
+              <h2>{t("principles.title")}</h2>
+            </div>
             <p>{t("principles.desc")}</p>
           </div>
-          <div className="principles-list">
-            {principlesList.map((principle, index) => (
-              <article key={principle.title}>
-                <span>0{index + 1}</span>
-                <PrincipleIcon type={principle.icon} />
-                <div>
-                  <h3>{principle.title}</h3>
-                  <p>{principle.text}</p>
+
+          <div className="principles-layout">
+            <div className="principles-copy">
+              {principlesList.length > 0 && (
+                <article
+                  className="principle-info-card"
+                  key={principlesList[safeActivePrinciple].title}
+                  aria-live="polite"
+                >
+                  <span className="principle-card-index">
+                    0{safeActivePrinciple + 1} / 0{principlesList.length}
+                  </span>
+                  <h3>{principlesList[safeActivePrinciple].title}</h3>
+                  <p>{principlesList[safeActivePrinciple].text}</p>
+                  <div className="principle-card-controls">
+                    <button
+                      type="button"
+                      className="principle-card-btn"
+                      onClick={() => selectPrinciple(safeActivePrinciple - 1)}
+                      disabled={safeActivePrinciple === 0}
+                      aria-label="Standar sebelumnya"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 12H5M11 6l-6 6 6 6" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      className="principle-card-btn"
+                      onClick={() => selectPrinciple(safeActivePrinciple + 1)}
+                      disabled={safeActivePrinciple === principlesList.length - 1}
+                      aria-label="Standar berikutnya"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </button>
+                  </div>
+                </article>
+              )}
+            </div>
+
+            {principlesList.length > 0 && (
+              <div
+                className={`principle-media-card ${isDraggingPrinciple ? "is-dragging" : ""}`}
+                role="group"
+                aria-roledescription="carousel"
+                aria-label={t("principles.title")}
+                onPointerDown={(event) => {
+                  if (event.pointerType === "mouse" && event.button !== 0) return;
+                  principleSwipeStartRef.current = event.clientX;
+                  setIsDraggingPrinciple(true);
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                }}
+                onPointerMove={(event) => {
+                  const startX = principleSwipeStartRef.current;
+                  if (startX !== null) setPrincipleDragX(event.clientX - startX);
+                }}
+                onPointerUp={(event) => {
+                  const startX = principleSwipeStartRef.current;
+                  if (startX === null) return;
+                  const deltaX = event.clientX - startX;
+                  principleSwipeStartRef.current = null;
+                  setIsDraggingPrinciple(false);
+                  setPrincipleDragX(0);
+                  if (Math.abs(deltaX) > 56) {
+                    selectPrinciple(safeActivePrinciple + (deltaX < 0 ? 1 : -1));
+                  }
+                }}
+                onPointerCancel={() => {
+                  principleSwipeStartRef.current = null;
+                  setIsDraggingPrinciple(false);
+                  setPrincipleDragX(0);
+                }}
+              >
+                <div className="principle-image-stack">
+                  {principlesList.map((principle, index) => {
+                    const previousIndex =
+                      (safeActivePrinciple - 1 + principlesList.length) %
+                      principlesList.length;
+                    const nextIndex = (safeActivePrinciple + 1) % principlesList.length;
+                    const isFront = index === safeActivePrinciple;
+                    const isPrevious = index === previousIndex && !isFront;
+                    const isNext = index === nextIndex && !isFront;
+                    const stackClass = isFront
+                      ? "is-front"
+                      : isPrevious
+                        ? "is-stack-left"
+                        : isNext
+                          ? "is-stack-right"
+                          : "is-stack-hidden";
+                    return (
+                      <img
+                        key={principle.title}
+                        className={`principle-stack-image ${stackClass}`}
+                        style={
+                          {
+                            "--principle-drag-x": `${principleDragX}px`,
+                            "--principle-drag-rotation": `${principleDragX * 0.025}deg`,
+                          } as CSSProperties
+                        }
+                        src={principleMedia[index] ?? "/1.webp"}
+                        alt={principle.title}
+                        aria-hidden={!isFront}
+                        width={960}
+                        height={540}
+                        loading="lazy"
+                        draggable={false}
+                      />
+                    );
+                  })}
                 </div>
-              </article>
-            ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -1138,41 +1246,41 @@ export default function App() {
                   )}
                 </div>
                 <div className="estimator-group">
-                    <span className="estimator-label">{t("estimator.styleLabel")}</span>
-                    <div className="estimator-pills">
-                      {estStyles.map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          aria-pressed={estStyle === item.id}
-                          className={`estimator-pill ${estStyle === item.id ? "active" : ""}`}
-                          onClick={() => setEstStyle(item.id)}
-                        >
-                          {item.label}
-                        </button>
-                      ))}
-                    </div>
+                  <span className="estimator-label">{t("estimator.styleLabel")}</span>
+                  <div className="estimator-pills">
+                    {estStyles.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-pressed={estStyle === item.id}
+                        className={`estimator-pill ${estStyle === item.id ? "active" : ""}`}
+                        onClick={() => setEstStyle(item.id)}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
                   </div>
-                  <div className="estimator-action-row">
-                    <a
-                      className="primary-button estimator-cta"
-                      href={estimatorWhatsappUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() =>
-                        trackWhatsAppLead({
-                          source: "estimator_calculator",
-                          category: estSpace,
-                          intentTier: "high",
-                          detail: `${estNeed} | ${selectedScaleLabel} | ${estStyle}`,
-                        })
-                      }
-                    >
-                      <span>{t("estimator.cta")}</span>
-                      <Arrow />
-                    </a>
-                  </div>
-               </div>
+                </div>
+                <div className="estimator-action-row">
+                  <a
+                    className="primary-button estimator-cta"
+                    href={estimatorWhatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() =>
+                      trackWhatsAppLead({
+                        source: "estimator_calculator",
+                        category: estSpace,
+                        intentTier: "high",
+                        detail: `${estNeed} | ${selectedScaleLabel} | ${estStyle}`,
+                      })
+                    }
+                  >
+                    <span>{t("estimator.cta")}</span>
+                    <Arrow />
+                  </a>
+                </div>
+              </div>
             </div>
           )}
         </div>

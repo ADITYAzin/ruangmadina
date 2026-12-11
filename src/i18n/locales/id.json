@@ -98,7 +98,7 @@
   },
   "principles": {
     "eyebrow": "Prinsip desain",
-    "title": "Lima standar tata ruang yang kami terapkan",
+    "title": "Lima standar tata ruang kami",
     "desc": "Standar kerja yang kami pegang di setiap proyek agar ruang tetap nyaman digunakan, rapi secara detail, dan jelas dari sisi biaya",
     "items": [
       {
@@ -130,8 +130,7 @@
   },
   "sectors": {
     "eyebrow": "Ruang lingkup & sektor",
-    "title": "Jenis ruang yang",
-    "titleEmphasis": "kami kerjakan",
+    "title": "Jenis ruang yang kami kerjakan",
     "desc": "Kami menangani desain dan pengerjaan interior untuk rumah tinggal, ruang usaha, hingga villa",
     "items": [
       {
